@@ -14,7 +14,12 @@ from mjlab.utils.spec_config import CollisionCfg
 ##
 
 PANDA_XML: Path = (
-  MJLAB_SRC_PATH / "asset_zoo" / "robots" / "franka_emika_panda" / "xmls" / "panda.xml"
+  MJLAB_SRC_PATH
+  / "asset_zoo"
+  / "robots"
+  / "franka_emika_panda"
+  / "xmls"
+  / "mjx_panda.xml"
 )
 assert PANDA_XML.exists(), f"Missing Panda MJCF at {PANDA_XML}"
 
@@ -50,7 +55,6 @@ PANDA_ACTUATOR_CFG = XmlActuatorCfg(
 ##
 
 HOME_KEYFRAME = EntityCfg.InitialStateCfg(
-  pos=(-0.041018, -0.00014, 0.049974),
   joint_pos={
     "joint1": 0,
     "joint2": 0.3,
@@ -68,11 +72,11 @@ HOME_KEYFRAME = EntityCfg.InitialStateCfg(
 # Collision config.
 ##
 
-_hand_regex = r"^(left_finger_pad|right_finger_pad|hand_capsule)_collision$"
+_hand_regex = r"^(left_finger_pad|right_finger_pad|hand_capsule)$"
 
 FULL_COLLISION = CollisionCfg(
-  geom_names_expr=(".*_collision.*",),
-  condim={_hand_regex: 3, ".*_collision.*": 1},
+  geom_names_expr=(r".*_c.*", _hand_regex),
+  condim={_hand_regex: 3, r".*_c.*": 1},
   priority={_hand_regex: 1},
   friction={_hand_regex: (0.8,)},
   contype=1,
@@ -80,8 +84,8 @@ FULL_COLLISION = CollisionCfg(
 )
 
 FULL_COLLISION_WITHOUT_SELF = CollisionCfg(
-  geom_names_expr=(".*_collision.*",),
-  condim={_hand_regex: 3, ".*_collision.*": 1},
+  geom_names_expr=(r".*_c.*", _hand_regex),
+  condim={_hand_regex: 3, r".*_c.*": 1},
   priority={_hand_regex: 1},
   friction={_hand_regex: (0.8,)},
   contype=0,

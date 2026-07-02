@@ -1,5 +1,7 @@
 """Tests for panda_constants.py."""
 
+import hashlib
+
 import mujoco
 import numpy as np
 import pytest
@@ -11,6 +13,10 @@ from mjlab.entity import Entity
 from mjlab.scene import Scene, SceneCfg
 from mjlab.scripts.export_scene import ExportSceneCfg, export_scene
 from mjlab.utils.string import resolve_expr
+
+_MENAGERIE_MJX_PANDA_SHA256 = (
+  "8c0f15b755f686a09f04a2cae4afa3b8444d61d3318ea36cee87cc8bb98f9098"
+)
 
 
 @pytest.fixture(scope="module")
@@ -30,6 +36,11 @@ def test_panda_xml_assets_compile() -> None:
   assert model.nbody > 0
   assert model.nmesh > 0
   assert model.nu == 8
+
+
+def test_panda_xml_matches_menagerie_snapshot() -> None:
+  digest = hashlib.sha256(panda_constants.PANDA_XML.read_bytes()).hexdigest()
+  assert digest == _MENAGERIE_MJX_PANDA_SHA256
 
 
 def test_panda_factory_builds_fresh_entity() -> None:
@@ -98,9 +109,9 @@ def test_panda_hand_only_collision_default(panda_model: mujoco.MjModel) -> None:
   }
 
   assert enabled_names == {
-    "hand_capsule_collision",
-    "left_finger_pad_collision",
-    "right_finger_pad_collision",
+    "hand_capsule",
+    "left_finger_pad",
+    "right_finger_pad",
   }
 
 
