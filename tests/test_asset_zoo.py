@@ -5,6 +5,7 @@ from mjlab.asset_zoo.robots import (
   get_g1_robot_cfg,
   get_go1_robot_cfg,
   get_panda_robot_cfg,
+  get_panda_robotiq_2f85_robot_cfg,
 )
 from mjlab.entity import Entity
 
@@ -15,6 +16,7 @@ from mjlab.entity import Entity
     ("G1", get_g1_robot_cfg),
     ("GO1", get_go1_robot_cfg),
     ("Panda", get_panda_robot_cfg),
+    ("PandaRobotiq2F85", get_panda_robotiq_2f85_robot_cfg),
   ],
 )
 def test_robot_compiles_parametrized(robot_name: str, robot_cfg_fn) -> None:
